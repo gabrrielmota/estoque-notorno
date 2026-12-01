@@ -24,3 +24,11 @@ No terminal, execute os comandos:
 `py -m testes.teste_usuario`
 
 `py -m testes.teste_controle_acesso`
+
+Estrutura do projeto
+produtos/: gerenciamento dos produtos e estoque.
+usuarios/: cadastro de usuários e controle de acesso.
+solicitacoes/: gerenciamento das solicitações de compra.
+testes/: arquivos utilizados para testar o sistema.
+Como executar o teste de solicitações
+python -m testes.teste_solicitacao
