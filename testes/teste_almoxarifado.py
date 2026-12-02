@@ -1,10 +1,10 @@
-
 # testes/teste_almoxarifado.py — confere a classe Almoxarifado
 
 from produtos.produto import Produto
 from produtos.almoxarifado import Almoxarifado
 
 almox = Almoxarifado("Lages")
+
 almox.adicionar(Produto("P001", "Luva de vaqueta", 12, 18.50))
 almox.adicionar(Produto("P002", "Óculos de proteção", 3, 12.25))
 almox.adicionar(Produto("P003", "Broca 8 mm", 0, 9.75))
@@ -19,15 +19,23 @@ print("Saída P003:", almox.saida("P003", 1))
 print("Saída P999:", almox.saida("P999", 1))
 
 print("=== Estoque ===")
+
 for item in almox.listar():
-    print(item["codigo"], "|", item["quantidade"], "|",
-          item["preco"], "|", item["situacao"])
+    print(
+        item["codigo"], "|",
+        item["quantidade"], "|",
+        item["preco"], "|",
+        item["situacao"]
+    )
 
 print("=== Solicitação de compra ===")
+
 for item in almox.solicitacao_compra():
     print(item)
 
 print("=== Resumo ===")
+
 resumo = almox.para_dicionario()
+
 print(resumo["unidade"], "|", resumo["total_produtos"], "produtos")
 print("Valor em estoque: R$", almox.valor_estoque())
