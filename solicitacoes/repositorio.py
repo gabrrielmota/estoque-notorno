@@ -49,4 +49,3 @@ def listar():
 def salvar(pedido):
 
     _pedidos.append(pedido)
-
