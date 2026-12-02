@@ -1,4 +1,5 @@
 
+
 # solicitacao.py — classe SolicitacaoCompra
 # Cada mudança de status confere quem está mexendo.
 # Os métodos devolvem None quando dão certo ou uma mensagem quando são recusados.

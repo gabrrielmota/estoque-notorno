@@ -19,5 +19,3 @@ def listar(quem):
         raise proibido()
 
     return repo.almoxarifado().listar()
-
-
