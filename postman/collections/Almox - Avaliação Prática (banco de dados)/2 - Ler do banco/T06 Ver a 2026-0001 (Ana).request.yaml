@@ -1,0 +1,28 @@
+$kind: http-request
+url: "{{baseUrl}}/pedidos/2026-0001"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{token_ana}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("T06 · Status 200", function () {
+          pm.response.to.have.status(200);
+      });
+      if (pm.response.code === 200) {
+          const r = pm.response.json();
+          pm.test("T06 · Status do pedido: solicitado", function () {
+              pm.expect(r.status).to.eql("solicitado");
+          });
+          pm.test("T06 · 2 itens (P002 e P003)", function () {
+              pm.expect(r.itens.length).to.eql(2);
+              pm.expect(r.itens[0].codigo).to.eql("P002");
+          });
+          pm.test("T06 · 2 linhas no histórico (aberta e aprovada)", function () {
+              pm.expect(r.historico.length).to.eql(2);
+          });
+      }
+    language: text/javascript
+order: 2000

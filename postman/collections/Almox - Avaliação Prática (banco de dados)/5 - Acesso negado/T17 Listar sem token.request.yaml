@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/pedidos"
+method: GET
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("T17 · Status 401 (sem login não entra)", function () {
+          pm.response.to.have.status(401);
+      });
+    language: text/javascript
+order: 1000

@@ -1,0 +1,28 @@
+$kind: http-request
+url: "{{baseUrl}}/pedidos/{{pedido_novo}}/avancar"
+method: PATCH
+auth:
+  type: bearer
+  credentials:
+    token: "{{token_carla}}"
+scripts:
+  - type: beforeRequest
+    code: |-
+      // Este teste usa o número guardado pelo T07
+      if (!pm.variables.get("pedido_novo")) {
+          pm.test("FALTA O NÚMERO DO PEDIDO: rode antes o T07, que guarda esse número", function () {
+              pm.expect.fail("A requisição não foi enviada.");
+          });
+          pm.execution.skipRequest();
+      }
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("T13 · Status 422", function () {
+          pm.response.to.have.status(422);
+      });
+      pm.test("T13 · Mensagem: Esta solicitação não está em andamento.", function () {
+          pm.expect(pm.response.json().detail).to.eql("Esta solicitação não está em andamento.");
+      });
+    language: text/javascript
+order: 7000

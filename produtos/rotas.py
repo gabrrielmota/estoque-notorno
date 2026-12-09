@@ -1,5 +1,3 @@
-produtos/rotas.py — o começo
-
 # produtos/rotas.py — estoque
 
  

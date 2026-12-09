@@ -1,0 +1,48 @@
+$kind: http-request
+url: "{{baseUrl}}/pedidos"
+method: POST
+body:
+  type: json
+  content: |-
+    {
+        "itens": [
+            {
+                "codigo": "P004",
+                "quantidade": 2
+            },
+            {
+                "codigo": "P001",
+                "quantidade": 5
+            }
+        ]
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{token_ana}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("T07 · Status 201 (pedido criado)", function () {
+          pm.response.to.have.status(201);
+      });
+      if (pm.response.code === 201) {
+          const r = pm.response.json();
+          // guarda o número: os testes T09 a T13 e o T19 usam {{pedido_novo}}
+          pm.collectionVariables.set("pedido_novo", r.numero);
+          pm.test("T07 · Número no formato 2026-0000 (" + r.numero + ")", function () {
+              pm.expect(r.numero).to.match(/^\d{4}-\d{4}$/);
+          });
+          pm.test("T07 · Status do pedido: aguardando_aprovacao", function () {
+              pm.expect(r.status).to.eql("aguardando_aprovacao");
+          });
+          pm.test("T07 · 2 itens, com o nome vindo da tabela de produtos", function () {
+              pm.expect(r.itens.length).to.eql(2);
+              pm.expect(r.itens[0].nome).to.eql("Paquímetro 150 mm");
+          });
+          pm.test("T07 · Histórico começa com Solicitação aberta", function () {
+              pm.expect(r.historico[0].nota).to.eql("Solicitação aberta");
+          });
+      }
+    language: text/javascript
+order: 1000

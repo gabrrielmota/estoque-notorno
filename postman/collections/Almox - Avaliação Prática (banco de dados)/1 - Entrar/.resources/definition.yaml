@@ -1,0 +1,3 @@
+$kind: collection
+description: Faz o login das três pessoas e guarda os tokens. Rode sempre antes das outras pastas e de novo sempre que a API for reiniciada.
+order: 2000

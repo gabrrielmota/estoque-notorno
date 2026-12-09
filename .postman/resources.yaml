@@ -1,0 +1,13 @@
+# Use this workspace to collaborate
+workspace:
+  id: c0119f46-4301-45eb-8b81-99f8fad9d5e8
+
+cloudResources:
+  collections:
+    ../postman/collections/Almox - Avaliação Prática (banco de dados): 0f705ac2-5f72-42ff-b4a6-a75a9b0a58fd
+
+# All resources in the `postman/` folder are automatically registered in Local View.
+# Point to additional files outside the `postman/` folder to register them individually. Example:
+#localResources:
+#  collections:
+#    - ../tests/E2E Test Collection/

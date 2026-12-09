@@ -1,0 +1,3 @@
+$kind: collection
+description: Abre um pedido e leva até entregue. O T07 guarda o número do pedido em pedido_novo; os outros usam esse número.
+order: 4000

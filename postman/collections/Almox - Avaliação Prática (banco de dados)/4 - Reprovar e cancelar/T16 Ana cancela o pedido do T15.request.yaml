@@ -1,0 +1,34 @@
+$kind: http-request
+url: "{{baseUrl}}/pedidos/{{pedido_cancelar}}/cancelar"
+method: PATCH
+body:
+  type: json
+  content: |-
+    {
+        "motivo": "Pedido feito em duplicidade."
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{token_ana}}"
+scripts:
+  - type: beforeRequest
+    code: |-
+      // Este teste usa o número guardado pelo T15
+      if (!pm.variables.get("pedido_cancelar")) {
+          pm.test("FALTA O NÚMERO DO PEDIDO: rode antes o T15, que guarda esse número", function () {
+              pm.expect.fail("A requisição não foi enviada.");
+          });
+          pm.execution.skipRequest();
+      }
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("T16 · Status 200", function () {
+          pm.response.to.have.status(200);
+      });
+      pm.test("T16 · Status do pedido: cancelado", function () {
+          pm.expect(pm.response.json().status).to.eql("cancelado");
+      });
+    language: text/javascript
+order: 3000

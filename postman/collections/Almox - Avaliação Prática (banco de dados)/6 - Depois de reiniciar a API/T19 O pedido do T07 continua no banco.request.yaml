@@ -1,0 +1,35 @@
+$kind: http-request
+url: "{{baseUrl}}/pedidos/{{pedido_novo}}"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{token_ana}}"
+scripts:
+  - type: beforeRequest
+    code: |-
+      // Este teste usa o número guardado pelo T07
+      if (!pm.variables.get("pedido_novo")) {
+          pm.test("FALTA O NÚMERO DO PEDIDO: rode antes o T07, que guarda esse número", function () {
+              pm.expect.fail("A requisição não foi enviada.");
+          });
+          pm.execution.skipRequest();
+      }
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("T19 · Status 200 (o pedido ainda existe)", function () {
+          pm.response.to.have.status(200);
+      });
+      if (pm.response.code === 200) {
+          const r = pm.response.json();
+          pm.test("T19 · Continua entregue", function () {
+              pm.expect(r.status).to.eql("entregue");
+          });
+          pm.test("T19 · Histórico com as 4 etapas, sem repetir", function () {
+              const notas = r.historico.map(function (h) { return h.status; });
+              pm.expect(notas).to.eql(["aguardando_aprovacao", "solicitado", "recebido", "entregue"]);
+          });
+      }
+    language: text/javascript
+order: 2000

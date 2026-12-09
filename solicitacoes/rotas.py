@@ -1,7 +1,3 @@
-# solicitacoes/rotas.py — solicitações de compra
-
- 
-
 from fastapi import APIRouter
 
 from pydantic import BaseModel

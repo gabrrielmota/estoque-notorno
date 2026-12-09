@@ -1,0 +1,3 @@
+$kind: collection
+description: Rode esta pasta DEPOIS de desligar (Ctrl+C) e ligar a API de novo. O T19a entra de novo (os tokens somem quando a API reinicia); o T19 prova que o pedido continua no banco.
+order: 7000

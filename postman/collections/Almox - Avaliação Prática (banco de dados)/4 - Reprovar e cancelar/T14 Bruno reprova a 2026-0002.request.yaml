@@ -1,0 +1,37 @@
+$kind: http-request
+url: "{{baseUrl}}/pedidos/2026-0002/reprovar"
+method: PATCH
+body:
+  type: json
+  content: |-
+    {
+        "motivo": "Já temos luvas no outro almoxarifado."
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{token_bruno}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      // Na primeira vez: 200 e o pedido fica sem_aprovacao_gestor.
+      // Se a coleção for rodada de novo, a 2026-0002 já está reprovada e a
+      // resposta certa passa a ser 422. Os dois casos estão certos.
+      if (pm.response.code === 422) {
+          pm.test("T14 · (2ª rodada) a 2026-0002 já estava reprovada: 422 está certo", function () {
+              pm.expect(pm.response.json().detail).to.eql("Só dá para reprovar o que está aguardando aprovação.");
+          });
+      } else {
+          pm.test("T14 · Status 200", function () {
+              pm.response.to.have.status(200);
+          });
+          const r = pm.response.json();
+          pm.test("T14 · Status do pedido: sem_aprovacao_gestor", function () {
+              pm.expect(r.status).to.eql("sem_aprovacao_gestor");
+          });
+          pm.test("T14 · O motivo foi para o histórico", function () {
+              pm.expect(r.historico[r.historico.length - 1].nota).to.eql("Já temos luvas no outro almoxarifado.");
+          });
+      }
+    language: text/javascript
+order: 1000

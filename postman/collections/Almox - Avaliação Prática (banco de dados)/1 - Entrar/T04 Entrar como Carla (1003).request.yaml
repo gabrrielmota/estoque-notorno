@@ -1,0 +1,28 @@
+$kind: http-request
+description: Faz o login de Carla e guarda o token em token_carla.
+url: "{{baseUrl}}/auth/login"
+method: POST
+body:
+  type: json
+  content: |-
+    {
+        "matricula": "1003",
+        "senha": "senai123"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("T04 · Status 200 (login aceito)", function () {
+          pm.response.to.have.status(200);
+      });
+      if (pm.response.code === 200) {
+          // guarda o token: as próximas requisições usam {{token_carla}}
+          pm.collectionVariables.set("token_carla", pm.response.json().token);
+          pm.test("T04 · Token guardado em token_carla", function () {
+              pm.expect(pm.collectionVariables.get("token_carla")).to.have.lengthOf.above(10);
+          });
+      }
+    language: text/javascript
+order: 3000

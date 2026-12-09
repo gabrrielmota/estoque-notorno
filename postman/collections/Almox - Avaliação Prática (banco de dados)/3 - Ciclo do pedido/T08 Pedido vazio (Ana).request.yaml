@@ -1,0 +1,24 @@
+$kind: http-request
+url: "{{baseUrl}}/pedidos"
+method: POST
+body:
+  type: json
+  content: |-
+    {
+        "itens": []
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{token_ana}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("T08 · Status 422", function () {
+          pm.response.to.have.status(422);
+      });
+      pm.test("T08 · Mensagem: Inclua pelo menos um item.", function () {
+          pm.expect(pm.response.json().detail).to.eql("Inclua pelo menos um item.");
+      });
+    language: text/javascript
+order: 2000

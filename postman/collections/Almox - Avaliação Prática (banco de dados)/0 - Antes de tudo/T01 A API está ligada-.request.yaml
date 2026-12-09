@@ -1,0 +1,17 @@
+$kind: http-request
+name: T01 A API está ligada?
+url: "{{baseUrl}}/saude"
+method: GET
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("T01 · Status 200 (a API respondeu)", function () {
+          pm.response.to.have.status(200);
+      });
+      pm.test("T01 · Resposta {\"status\": \"ok\"}", function () {
+          pm.expect(pm.response.json().status).to.eql("ok");
+      });
+    language: text/javascript
+order: 1000

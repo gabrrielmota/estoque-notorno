@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{baseUrl}}/pedidos/2026-9999"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{token_ana}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("T18 · Status 404", function () {
+          pm.response.to.have.status(404);
+      });
+      pm.test("T18 · Mensagem: Solicitação não encontrada.", function () {
+          pm.expect(pm.response.json().detail).to.eql("Solicitação não encontrada.");
+      });
+    language: text/javascript
+order: 2000

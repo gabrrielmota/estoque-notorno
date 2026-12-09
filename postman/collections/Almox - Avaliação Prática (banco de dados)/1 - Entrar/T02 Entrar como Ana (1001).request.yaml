@@ -1,0 +1,28 @@
+$kind: http-request
+description: Faz o login de Ana e guarda o token em token_ana.
+url: "{{baseUrl}}/auth/login"
+method: POST
+body:
+  type: json
+  content: |-
+    {
+        "matricula": "1001",
+        "senha": "senai123"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("T02 · Status 200 (login aceito)", function () {
+          pm.response.to.have.status(200);
+      });
+      if (pm.response.code === 200) {
+          // guarda o token: as próximas requisições usam {{token_ana}}
+          pm.collectionVariables.set("token_ana", pm.response.json().token);
+          pm.test("T02 · Token guardado em token_ana", function () {
+              pm.expect(pm.collectionVariables.get("token_ana")).to.have.lengthOf.above(10);
+          });
+      }
+    language: text/javascript
+order: 1000

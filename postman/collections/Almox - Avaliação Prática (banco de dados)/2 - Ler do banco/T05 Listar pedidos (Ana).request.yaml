@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}/pedidos"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{token_ana}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("T05 · Status 200", function () {
+          pm.response.to.have.status(200);
+      });
+      pm.test("T05 · A lista tem a 2026-0001 e a 2026-0002, que vêm do banco", function () {
+          const numeros = pm.response.json().map(function (p) { return p.numero; });
+          pm.expect(numeros).to.include.members(["2026-0001", "2026-0002"]);
+      });
+    language: text/javascript
+order: 1000

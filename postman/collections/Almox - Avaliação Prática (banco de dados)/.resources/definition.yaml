@@ -1,0 +1,31 @@
+$kind: collection
+description: |-
+  Coleção padrão da avaliação prática de Programação de Aplicativos — SENAI.
+
+  Importe, ligue a API (python -m uvicorn main:app --reload) e rode as pastas 0 a 5 na ordem. Depois de reiniciar a API, rode a pasta 6.
+
+  Você não precisa digitar nada: endereços, corpos e tokens já estão prontos. Os testes de cada requisição aparecem na aba Test Results (verde = passou, vermelho = falhou).
+variables:
+  baseUrl: http://localhost:8000
+  token_ana: ""
+  token_bruno: ""
+  token_carla: ""
+  pedido_novo: ""
+  pedido_cancelar: ""
+scripts:
+  - type: http:beforeRequest
+    code: |-
+      // Roda antes de TODA requisição da coleção.
+      // Se a requisição usa o token de alguém e esse login ainda não foi feito,
+      // o Postman para aqui e avisa o que fazer.
+      if (pm.request.auth && pm.request.auth.type === "bearer") {
+          const bruto = pm.request.auth.parameters().get("token") || "";
+          const nome = bruto.replace("{{", "").replace("}}", "");
+          if (nome && !pm.variables.get(nome)) {
+              pm.test("FALTA O LOGIN: rode antes a pasta 1 - Entrar (" + nome + " está vazio)", function () {
+                  pm.expect.fail("A requisição não foi enviada.");
+              });
+              pm.execution.skipRequest();
+          }
+      }
+    language: text/javascript

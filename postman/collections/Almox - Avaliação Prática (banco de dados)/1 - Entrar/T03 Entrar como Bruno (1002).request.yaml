@@ -1,0 +1,28 @@
+$kind: http-request
+description: Faz o login de Bruno e guarda o token em token_bruno.
+url: "{{baseUrl}}/auth/login"
+method: POST
+body:
+  type: json
+  content: |-
+    {
+        "matricula": "1002",
+        "senha": "senai123"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("T03 · Status 200 (login aceito)", function () {
+          pm.response.to.have.status(200);
+      });
+      if (pm.response.code === 200) {
+          // guarda o token: as próximas requisições usam {{token_bruno}}
+          pm.collectionVariables.set("token_bruno", pm.response.json().token);
+          pm.test("T03 · Token guardado em token_bruno", function () {
+              pm.expect(pm.collectionVariables.get("token_bruno")).to.have.lengthOf.above(10);
+          });
+      }
+    language: text/javascript
+order: 2000
